@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h2>AI Agent MVP</h2>
+<input id="topic" placeholder="Enter topic"/>
+<button onclick="run()">Run</button>
+<pre id="out"></pre>
+
+<script>
+async function run(){
+    const topic = document.getElementById('topic').value;
+    const res = await fetch('http://localhost:8000/run',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({topic})
+    });
+    const data = await res.json();
+    document.getElementById('out').innerText = data.result;
+}
+</script>
+</body>
+</html>
